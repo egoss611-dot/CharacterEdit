@@ -1,0 +1,44 @@
+<UserControl x:Class="CharacterEditor.Views.CharactersShopView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Покупка персонажей" Style="{StaticResource HeaderText}"/>
+
+        <!-- прокрутка если карточки не влезают -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <!-- список берется из данных программы -->
+            <ItemsControl ItemsSource="{Binding ShopCharacters}">
+                <!-- карточки идут в ряд и переносятся вниз -->
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <!-- как выглядит одна карточка -->
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" Style="{StaticResource CardTitleText}"/>
+                                <TextBlock Text="{Binding Attribute}" Style="{StaticResource MutedText}"/>
+                                <TextBlock Text="{Binding AttackType}" Style="{StaticResource BaseText}"/>
+                                <TextBlock Text="{Binding Level, StringFormat='Уровень: {0}'}" Style="{StaticResource BaseText}"/>
+                                <TextBlock Text="{Binding Health, StringFormat='Здоровье: {0}'}" Style="{StaticResource BaseText}"/>
+                                <TextBlock Text="{Binding Mana, StringFormat='Мана: {0}'}" Style="{StaticResource BaseText}"/>
+                                <TextBlock Text="{Binding Damage, StringFormat='Урон: {0}'}" Style="{StaticResource BaseText}"/>
+                                <TextBlock Text="{Binding Armor, StringFormat='Броня: {0}'}" Style="{StaticResource BaseText}"/>
+                                <TextBlock Text="{Binding MoveSpeed, StringFormat='Скорость: {0}'}" Style="{StaticResource BaseText}"/>
+                                <TextBlock Text="{Binding Strength, StringFormat='Сила: {0}'}" Style="{StaticResource BaseText}"/>
+                                <TextBlock Text="{Binding Agility, StringFormat='Ловкость: {0}'}" Style="{StaticResource BaseText}"/>
+                                <TextBlock Text="{Binding Intelligence, StringFormat='Интеллект: {0}'}" Style="{StaticResource BaseText}"/>
+                                <TextBlock Text="{Binding Price, StringFormat='Цена: {0} монет'}" Style="{StaticResource CardTitleText}"/>
+                                <Button Content="Купить" Style="{StaticResource AccentButton}" Click="BuyButton_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

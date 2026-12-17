@@ -1,0 +1,40 @@
+<Window x:Class="CharacterEditor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактор персонажей"
+        Width="1920" Height="1080"
+        MinWidth="1000" MinHeight="600"
+        WindowState="Normal"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}">
+
+    <Grid>
+        <!-- две колонки, слева панель а справа основной экран -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="100"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- левая панель, стиль берется из файла стилей -->
+        <Border Grid.Column="0" Style="{StaticResource SidePanel}">
+            <StackPanel>
+                <Button x:Name="ListButton"
+                        Style="{StaticResource MenuButton}"
+                        ToolTip="Список всех персонажей"
+                        Click="ListButton_Click">
+                    <Image Source="/Images/list.png" Width="48" Height="48"/>
+                </Button>
+
+                <Button x:Name="ShopButton"
+                        Style="{StaticResource MenuButton}"
+                        ToolTip="Покупка персонажей"
+                        Click="ShopButton_Click">
+                    <Image Source="/Images/shop.png" Width="48" Height="48"/>
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <!-- сюда подставляется нужный экран -->
+        <ContentControl x:Name="MainContent" Grid.Column="1" Margin="24"/>
+    </Grid>
+</Window>
